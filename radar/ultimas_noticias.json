@@ -1,5 +1,17 @@
 [
   {
+    "tag": "Wii / mGBA",
+    "title": "0.11.0",
+    "link": "https://github.com/mgba-emu/mgba/releases/tag/0.11.0",
+    "date": "2026-12-24T04:30:25.000Z"
+  },
+  {
+    "tag": "Switch / Rekado",
+    "title": "archive/4.1",
+    "link": "https://github.com/MenosGrante/Rekado/releases/tag/archive%2F4.1",
+    "date": "2026-12-23T16:27:28.000Z"
+  },
+  {
     "tag": "Switch / CFW",
     "title": "Atmosphère 1.12.3",
     "link": "https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.3",
@@ -84,12 +96,6 @@
     "date": "2026-09-18T07:14:24.000Z"
   },
   {
-    "tag": "Switch / Rekado",
-    "title": "Rekado 5.4",
-    "link": "https://github.com/MenosGrante/Rekado/releases/tag/5.4",
-    "date": "2026-09-16T08:56:16.000Z"
-  },
-  {
     "tag": "Wii U / Inkay",
     "title": "v3.0.0",
     "link": "https://github.com/PretendoNetwork/Inkay/releases/tag/v3.0.0",
@@ -160,12 +166,6 @@
     "title": "ftpd pro v3.2.1",
     "link": "https://github.com/mtheall/ftpd/releases/tag/v3.2.1",
     "date": "2025-11-19T01:28:40.000Z"
-  },
-  {
-    "tag": "Wii / mGBA",
-    "title": "0.10.5",
-    "link": "https://github.com/mgba-emu/mgba/releases/tag/0.10.5",
-    "date": "2025-11-18T12:29:22.000Z"
   },
   {
     "tag": "Switch / sys-tune",
