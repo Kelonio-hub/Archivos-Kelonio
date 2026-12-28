@@ -1,5 +1,11 @@
 [
   {
+    "tag": "Wii / RiiConnect24 Patcher",
+    "title": "RiiConnect24 Patcher v1.6.1/v1.2.0",
+    "link": "https://github.com/KcrPL/RiiConnect24-Patcher/releases/tag/v1.6.1%2Fv1.2.0",
+    "date": "2026-12-27T19:33:48.000Z"
+  },
+  {
     "tag": "Wii / mGBA",
     "title": "0.11.0",
     "link": "https://github.com/mgba-emu/mgba/releases/tag/0.11.0",
@@ -148,12 +154,6 @@
     "title": "1.1.3 - AmiiboAPI changes",
     "link": "https://github.com/XorTroll/emuiibo/releases/tag/1.1.3",
     "date": "2026-03-14T21:52:14.000Z"
-  },
-  {
-    "tag": "Wii / RiiConnect24 Patcher",
-    "title": "RiiConnect24 Patcher v1.6.0/v1.2.0",
-    "link": "https://github.com/KcrPL/RiiConnect24-Patcher/releases/tag/v1.6.0%2Fv1.2.0",
-    "date": "2025-12-07T21:38:03.000Z"
   },
   {
     "tag": "Switch / JKSV",
