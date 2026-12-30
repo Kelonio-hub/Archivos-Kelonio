@@ -77,26 +77,8 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text-main); overflow-x:hidden; line-height: 1.6; transition: background 0.3s, color 0.3s; }
 
-/* ================= ACCESO DISNEY (Siempre oscuro) ================= */
-#accessWallOverlay { position: fixed; inset: 0; z-index: 99999999; background: #141414; display: flex; justify-content: center; align-items: center; font-family: 'Segoe UI', system-ui, sans-serif; color: #f9f9f9; transition: opacity 0.5s ease, visibility 0.5s ease; }
-.disney-access-card { width: 90%; max-width: 620px; background: rgba(26, 29, 41, 0.95); backdrop-filter: blur(14px); padding: 50px 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.15); text-align: center; box-shadow: 0 0 60px rgba(var(--glow-rgb), 0.25); }
-.disney-logo-title { font-size: 5.4rem; font-weight: 900; color: #ffffff; margin-bottom: 20px; letter-spacing: -3px; }
-.disney-subtitle { font-size: 1.3rem; margin-bottom: 35px; opacity: 0.9; }
-.disney-progress-bar { height: 14px; background: #222; border-radius: 10px; margin: 30px 0; overflow: hidden; }
-.disney-progress-fill { height: 100%; width: 0%; background: var(--red); transition: width 0.7s ease; }
-.disney-step-btn { width: 100%; padding: 18px; margin: 12px 0; border-radius: 14px; border: none; background: rgba(255,255,255,0.1); color: white; font-size: 1.15rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
-.disney-step-btn:hover { background: rgba(255,255,255,0.25); }
-.disney-step-done { background: var(--red) !important; color: #fff !important; cursor: default; }
-#disneyProductsContainer { display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 25px 0; max-height: 280px; overflow-y: auto; }
-#disneyProductsContainer::-webkit-scrollbar { width: 6px; }
-#disneyProductsContainer::-webkit-scrollbar-thumb { background: var(--red); border-radius: 10px; }
-.disney-aw-product { background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 12px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-.disney-aw-product:hover { transform: translateY(-6px); border-color: var(--red); }
-.disney-aw-product img { width: 70px; height: 70px; object-fit: contain; }
-.disney-choose-badge { margin-top: 8px; font-size: 11px; background: var(--red); color: #fff; padding: 4px 12px; border-radius: 30px; font-weight: 800; }
-
 /* ================= MAIN HUB & TOPBAR ================= */
-#mainHub { display: none; opacity: 0; transition: opacity 0.5s ease; }
+#mainHub { display: block; opacity: 1; transition: opacity 0.5s ease; }
 .topbar { position:fixed; top:0; left:0; right:0; z-index:9998; background:var(--topbar-bg); backdrop-filter:blur(16px); display:flex; justify-content:space-between; align-items:center; padding:8px 3%; gap: 10px; border-bottom: 1px solid var(--glass-border); transition: background 0.3s, border-color 0.3s; }
 .logo { font-size:1.8rem; font-weight:900; color:var(--red); letter-spacing:-1.5px; transition: color 0.3s ease; text-decoration: none; cursor:pointer;}
 
@@ -420,18 +402,82 @@ body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text
   }
 }
 </script>
+
+<style id="kelonio-guide-redesign">
+/* La guía queda visible desde el primer momento: ya no existe el bloqueo de entrada. */
+#mainHub { display: block !important; opacity: 1 !important; }
+.kelonio-download-area { margin: 14px 0 10px; padding: 14px; border: 1px solid var(--glass-border, rgba(128,128,128,.25)); border-radius: 12px; background: rgba(127,127,127,.055); }
+.kelonio-download-note { margin: 0 0 10px; color: var(--text-main, inherit); font-size: .94rem; }
+.kelonio-download-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.kelonio-download-link { min-width: 180px; text-align: center; }
+.kelonio-member-status { display: none; margin: 10px 0 0; color: #2e9b63; font-size: .9rem; font-weight: 600; }
+.kelonio-products-section { margin: 0 0 28px; padding: 16px; border: 1px solid var(--glass-border, rgba(128,128,128,.25)); border-radius: 16px; background: rgba(127,127,127,.045); }
+/* El carrusel comienza a la misma altura que el panel lateral de Otras guías. */
+.guide-container { padding-top: 0 !important; }
+.kelonio-prime-support { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--glass-border, rgba(128,128,128,.2)); }
+.kelonio-prime-support p { margin: 0; color: var(--text-muted, #888); font-size: .9rem; line-height: 1.45; }
+.kelonio-prime-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 9px 14px; border: 1px solid var(--glass-border, rgba(128,128,128,.3)); border-radius: 999px; color: var(--text-muted, #888); background: rgba(127,127,127,.045); font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .2s, border-color .2s, transform .2s; }
+.kelonio-prime-button:hover { color: var(--text-main, #888); border-color: var(--text-muted, #888); background: rgba(127,127,127,.09); transform: translateY(-1px); }
+.kelonio-prime-logo { width: 52px; height: 17px; flex: 0 0 auto; color: currentColor; }
+.kelonio-prime-logo text { fill: currentColor; }
+.kelonio-prime-logo path { fill: none; stroke: currentColor; }
+@media (max-width: 900px) { .guide-container { padding-top: 20px !important; } }
+@media (max-width: 600px) { .kelonio-prime-support { align-items: flex-start; flex-direction: column; } .kelonio-prime-button { align-self: flex-start; } }
+.kelonio-products-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.kelonio-products-heading h3 { margin: 0 0 4px; color: var(--text-main, inherit); font-size: 1.18rem; }
+.kelonio-products-heading p { margin: 0; color: var(--text-muted, #888); font-size: .86rem; }
+.kelonio-products-all { color: var(--red); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.kelonio-products-all:hover { text-decoration: underline; }
+.kelonio-products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.kelonio-product-card { display: flex; min-width: 0; min-height: 155px; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; border: 1px solid var(--glass-border, rgba(128,128,128,.22)); border-radius: 12px; background: var(--card-bg, rgba(127,127,127,.07)); color: var(--text-main, inherit); text-align: center; text-decoration: none; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; animation: kelonioProductIn .35s ease both; }
+.kelonio-product-card:hover { transform: translateY(-4px); border-color: var(--red); box-shadow: 0 7px 20px rgba(0,0,0,.12); }
+.kelonio-product-card img { width: 100%; max-width: 130px; height: 92px; object-fit: contain; }
+.kelonio-product-name { display: -webkit-box; overflow: hidden; min-height: 2.4em; font-size: .88rem; font-weight: 700; line-height: 1.2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.kelonio-product-cta { color: var(--red); font-size: .76rem; font-weight: 800; text-transform: uppercase; }
+.kelonio-products-loading { grid-column: 1 / -1; padding: 18px; color: var(--text-muted, #888); text-align: center; }
+@keyframes kelonioProductIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.kelonio-modal { display: none; position: fixed; inset: 0; z-index: 10050; align-items: center; justify-content: center; padding: 18px; }
+.kelonio-modal.is-open { display: flex; }
+.kelonio-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); }
+.kelonio-modal-card { position: relative; z-index: 1; width: min(100%, 480px); max-height: min(90vh, 760px); overflow-y: auto; padding: 28px; border: 1px solid var(--glass-border, rgba(128,128,128,.25)); border-radius: 20px; background: var(--topbar-bg, #171717); color: var(--text-main, #fff); box-shadow: 0 20px 70px rgba(0,0,0,.45); }
+.kelonio-modal-card h2 { margin: 4px 30px 12px 0; color: var(--text-main, #fff); font-size: 1.45rem; line-height: 1.2; }
+.kelonio-modal-card p { color: var(--text-main, #ddd); line-height: 1.5; }
+.kelonio-modal-note { padding: 10px 12px; border-left: 3px solid var(--red); border-radius: 6px; background: rgba(127,127,127,.1); font-size: .82rem; opacity: .9; }
+.kelonio-modal-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(127,127,127,.15); color: inherit; font-size: 25px; line-height: 1; cursor: pointer; }
+.kelonio-modal-mark { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(229,9,20,.13); color: var(--red); font-size: 22px; }
+.kelonio-modal-actions { display: grid; gap: 10px; margin-top: 20px; }
+.kelonio-primary-action, .kelonio-secondary-action { display: block; width: 100%; padding: 12px 16px; border: 1px solid transparent; border-radius: 10px; font-size: .95rem; font-weight: 800; cursor: pointer; transition: transform .18s ease, filter .18s ease; }
+.kelonio-primary-action { background: var(--red, #e50914); color: #fff; }
+.kelonio-secondary-action { border-color: var(--glass-border, rgba(128,128,128,.3)); background: rgba(127,127,127,.1); color: inherit; }
+.kelonio-primary-action:hover, .kelonio-secondary-action:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.kelonio-paypal-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #003087; }
+.kelonio-paypal-p { display: inline-flex; align-items: center; justify-content: center; width: 29px; height: 29px; border-radius: 7px; background: #003087; color: #fff; font-size: 22px; font-weight: 900; font-style: italic; }
+.kelonio-paypal-label { display: block; margin: 14px 0 6px; font-size: .86rem; font-weight: 700; }
+#paypalModalAmount, #paypalModalCustomAmount { display: block; width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 11px 12px; border: 1px solid var(--glass-border, #ccc); border-radius: 9px; background: var(--input-bg, #fff); color: #222; font-size: 1rem; }
+#paypalModalButtons { min-height: 44px; margin-top: 12px; }
+.kelonio-paypal-result { min-height: 1.2em; margin: 8px 0; color: #2e9b63 !important; font-size: .9rem; font-weight: 700; }
+.kelonio-close-paypal { margin-top: 6px; }
+
+.kelonio-modal-waiting { margin: 14px 0 0 !important; color: var(--text-muted, #aaa) !important; font-size: .92rem; font-weight: 600; text-align: center; }
+.kelonio-modal-fallback { margin: 12px 0 0 !important; text-align: center; }
+.kelonio-modal-fallback a { color: var(--text-main, #fff); font-weight: 800; text-decoration: underline; }
+.kelonio-product-cta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; color: var(--text-muted, #888); font-size: .72rem; font-weight: 800; text-transform: none; line-height: 1.2; }
+.kelonio-amazon-logo { width: 58px; height: 18px; flex: 0 0 auto; color: currentColor; }
+.kelonio-amazon-logo text { fill: currentColor; }
+.kelonio-amazon-logo path { fill: none; stroke: currentColor; }
+
+@media (max-width: 600px) {
+  .kelonio-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .kelonio-product-card { min-height: 142px; padding: 9px; }
+  .kelonio-product-card img { height: 78px; }
+  .kelonio-products-section { padding: 12px; }
+  .kelonio-products-heading { align-items: flex-start; }
+  .kelonio-modal-card { padding: 23px 18px; }
+  .kelonio-download-link { flex: 1 1 100%; }
+}
+</style>
 </head>
 <body>
-<div id="accessWallOverlay" style="display: none;">
-<div class="disney-access-card">
-<h1 class="disney-logo-title">LA PRESA</h1>
-<p class="disney-subtitle" id="txt_awSubtitle">Completa los pasos para desbloquear el contenido.</p>
-<div class="disney-progress-bar"><div class="disney-progress-fill" id="disney-progress"></div></div>
-<button class="disney-step-btn" id="disney-btn1"><span id="txt_awYtBtn">1. Suscribirse al canal</span></button>
-<button class="disney-step-btn" id="disney-btn2"><span id="txt_awGiftBtn">2. Participar en el sorteo</span></button>
-<div id="disneyProductsContainer"></div>
-</div>
-</div>
 <div id="mainHub">
 <div class="topbar">
 <div class="topbar-left">
@@ -442,6 +488,9 @@ body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text
 </button>
 <button class="social-icon-btn" id="kofiBtn" onclick="window.open('https://ko-fi.com/wiide', '_blank')" title="Ko-fi">
 <svg fill="currentColor" height="22" viewbox="0 0 24 24" width="22"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"></path></svg>
+</button>
+<button class="social-icon-btn" id="paypalBtn" type="button" onclick="openPayPalSupport()" title="PayPal" aria-label="PayPal">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7.08 21.3H2.47a.64.64 0 0 1-.63-.74L4.36 3.66a.9.9 0 0 1 .89-.76h7.84c3.26 0 5.67 1.18 6.63 3.24.43.91.65 1.96.53 3.25-.01.13-.03.27-.05.4-.55 3.59-2.85 5.55-6.15 5.55H10.6a.9.9 0 0 0-.89.76l-.02.11-1 6.37-.05.32a.46.46 0 0 1-.45.39H7.08Z"/><path fill="currentColor" d="M9.28 18.18l.72-4.58.02-.11a.9.9 0 0 1 .89-.76h3.45c2.39 0 4.2-1.05 5.18-2.94-.3 2.98-2.23 4.95-5.31 4.95H10.6a.9.9 0 0 0-.89.76l-.02.11-.41 2.57Z"/></svg>
 </button>
 </div>
 </div>
@@ -481,6 +530,25 @@ body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text
 <div style="text-align:center; color:#aaa; font-size:13px; padding: 20px;">Cargando menú...</div>
 </aside>
 <main class="guide-container">
+
+<section class="kelonio-products-section" id="guideProductsSection" aria-labelledby="guideProductsTitle">
+  <div class="kelonio-products-heading">
+    <div>
+      <h3 id="guideProductsTitle">Productos recomendados</h3>
+    </div>
+    <a class="kelonio-products-all" href="../productos.html" id="guideProductsAll">Ver todos</a>
+  </div>
+  <div class="kelonio-products-grid" id="guideProductsGrid" aria-live="polite">
+    <div class="kelonio-products-loading" id="guideProductsLoading">Cargando productos…</div>
+  </div>
+  <div class="kelonio-prime-support">
+    <p id="guidePrimeSupportText">Contribuye haciéndote con Amazon Prime desde nuestro enlace.</p>
+    <a class="kelonio-prime-button" id="guidePrimeSupportLink" href="https://www.amazon.es/pruebaprime?tag=kelonio-21" target="_blank" rel="noopener noreferrer sponsored" aria-label="Hazte suscriptor de Amazon Prime a través del enlace de Kelonio">
+      <svg class="kelonio-prime-logo" viewBox="0 0 76 24" aria-hidden="true"><text x="2" y="15" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="-1">amazon</text><path d="M10 19 C25 27 51 27 67 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M62 17 L68 18 L65 23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="guidePrimeSupportButton">Hazte Prime</span>
+    </a>
+  </div>
+</section>
 <div class="guide-header">
   <div class="guide-title-container">
     <h1 id="txt_title">Cómo Instalar el Emulador mGBA en Wii</h1>
@@ -499,165 +567,14 @@ body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text
 <li id="txt_req1">Una consola Nintendo Wii modificada (con Homebrew Channel).</li>
 <li id="txt_req2">Una tarjeta SD o USB donde colocar los archivos y tus juegos.</li>
 <li><span id="txt_req3">Archivos mGBA versión 0.10.5</span> <br/>
-<!-- ================= INICIO WIDGET PAYPAL MULTI-IDIOMA ================= -->
-<div id="paypal-support-widget" style="background: rgba(0,0,0,0.05); border: 1px solid #ddd; border-radius: 12px; padding: 18px; margin-top: 15px; width: 100%; max-width: 500px; font-family: sans-serif; text-align: left;">
-    
-    <!-- Título principal y subtítulo (Recupera var(--red) del tema de la web) -->
-    <label id="pp-title" style="font-size: 1.1rem; font-weight: bold; display:block; margin-bottom: 5px; color: var(--red);"></label>
-    <div id="pp-subtitle" style="font-size: 0.85rem; color: #666; margin-bottom: 15px;"></div>
-    
-    <div style="margin-bottom: 15px;">
-        <select id="pp-amount" style="padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 100%; font-size: 1rem; font-weight: bold; margin-bottom: 10px; cursor: pointer;">
-            <!-- Opción de 1€ seleccionada por defecto -->
-            <option value="0" id="pp-free"></option>
-            <option value="1" selected>1.00 EUR</option>
-            <option value="3">3.00 EUR</option>
-            <option value="5">5.00 EUR</option>
-            <option value="10">10.00 EUR</option>
-            <option value="20">20.00 EUR</option>
-            <option value="custom" id="pp-other-amount"></option>
-        </select>
-        
-        <input type="number" id="pp-custom-amount" style="display: none; padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 100%; font-size: 1rem; box-sizing: border-box;" min="0.50" step="0.50">
-    </div>
-
-    <!-- Contenedor del botón de PayPal -->
-    <div id="paypal-button-container" style="display: none; margin-top: 15px;"></div>
-
-    <!-- Mensaje de éxito -->
-    <div id="pp-success-msg" style="display: none; text-align: center; background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 8px; margin-bottom: 15px; font-weight: bold;"></div>
-
-    <!-- Botón de Descargar Archivos (Recupera var(--red) del tema de la web) -->
-    <a href="https://www.mediafire.com/folder/lfiu075uyteqo/mGBA" id="pp-download-btn" target="_blank" style="display: none; background: var(--red); color: white; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 1.1rem; width: 100%; cursor: pointer; box-sizing: border-box;"></a>
+<div class="kelonio-download-area" id="kelonioDownloadArea">
+  <p class="kelonio-download-note" id="memberDownloadNote">Para descargar estos archivos, es necesario ser suscriptor del canal de YouTube.</p>
+  <div class="kelonio-download-actions"><a class="dl-btn kelonio-download-link" id="member-download-link" href="https://www.mediafire.com/folder/lfiu075uyteqo/mGBA" target="_blank" rel="noopener noreferrer">Descargar archivos</a></div>
 </div>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. DICCIONARIO DE TRADUCCIONES Y LOCALES DE PAYPAL
-    const translations = {
-        es: { title: "¡Ahora puedes aportar al proyecto! [ARCHIVOS]", subtitle: "(La opción gratuita siempre estará disponible)", free: "Gratis", other: "Otro importe", placeholder: "Ej: 2.50", download: "Descargar Archivos", success: "Gracias por apoyar el proyecto. Tu pago se ha recibido correctamente." },
-        en: { title: "You can now support the project! [FILES]", subtitle: "(The free option will always be available)", free: "Free", other: "Other amount", placeholder: "Ex: 2.50", download: "Download Files", success: "Thank you for supporting the project. Your payment was successful." },
-        fr: { title: "Vous pouvez désormais soutenir le projet! [FICHIERS]", subtitle: "(L'option gratuite sera toujours disponible)", free: "Gratuit", other: "Autre montant", placeholder: "Ex: 2.50", download: "Télécharger les fichiers", success: "Merci de soutenir le projet. Votre paiement a bien été reçu." },
-        it: { title: "Ora puoi sostenere il progetto! [FILE]", subtitle: "(L'opzione gratuita sarà sempre disponibile)", free: "Gratis", other: "Altro importo", placeholder: "Es: 2.50", download: "Scarica i file", success: "Grazie per aver sostenuto il progetto. Il tuo pagamento è stato ricevuto correttamente." },
-        de: { title: "Du kannst das Projekt jetzt unterstützen! [DATEIEN]", subtitle: "(Die kostenlose Option wird immer verfügbar sein)", free: "Kostenlos", other: "Anderer Betrag", placeholder: "Bsp: 2.50", download: "Dateien herunterladen", success: "Danke, dass du das Projekt unterstützt. Deine Zahlung war erfolgreich." },
-        pt: { title: "Agora você pode apoiar o projeto! [ARQUIVOS]", subtitle: "(A opção gratuita estará sempre disponível)", free: "Grátis", other: "Outro valor", placeholder: "Ex: 2.50", download: "Baixar Arquivos", success: "Obrigado por apoiar o projeto. Seu pagamento foi recebido com sucesso." },
-        ja: { title: "プロジェクトを支援できるようになりました！ [ファイル]", subtitle: "（無料オプションは常に利用可能です）", free: "無料", other: "その他の金額", placeholder: "例: 2.50", download: "ファイルをダウンロード", success: "プロジェクトをご支援いただきありがとうございます。お支払いが正常に完了しました。" },
-        ko: { title: "이제 프로젝트를 후원할 수 있습니다! [파일]", subtitle: "(무료 옵션은 항상 제공됩니다)", free: "무료", other: "기타 금액", placeholder: "예: 2.50", download: "파일 다운로드", success: "프로젝트를 지원해 주셔서 감사합니다. 결제가 성공적으로 완료되었습니다." }
-    };
-
-    const locales = { es: 'es_ES', en: 'en_US', fr: 'fr_FR', it: 'it_IT', de: 'de_DE', pt: 'pt_PT', ja: 'ja_JP', ko: 'ko_KR' };
-
-    const amountSelect = document.getElementById('pp-amount');
-    const customAmountInput = document.getElementById('pp-custom-amount');
-    const paypalContainer = document.getElementById('paypal-button-container');
-    const downloadBtn = document.getElementById('pp-download-btn');
-    const successMsg = document.getElementById('pp-success-msg');
-
-    function getLang() {
-        let lang = (localStorage.getItem('preferredLanguage') || navigator.language || navigator.userLanguage || "en").substring(0, 2).toLowerCase();
-        return translations[lang] ? lang : 'en';
-    }
-
-    // 2. Controlar la vista
-    function updateView() {
-        const val = amountSelect.value;
-        successMsg.style.display = 'none'; 
-
-        if (val === '0') {
-            customAmountInput.style.display = 'none';
-            paypalContainer.style.display = 'none';
-            downloadBtn.style.display = 'block';
-        } else {
-            customAmountInput.style.display = val === 'custom' ? 'block' : 'none';
-            paypalContainer.style.display = 'block';
-            downloadBtn.style.display = 'none';
-        }
-    }
-
-    // 3. Renderizar botones de PayPal
-    function renderPayPal() {
-        if (!window.paypal) return;
-        paypalContainer.innerHTML = '';
-        
-        paypal.Buttons({
-            createOrder: function(data, actions) {
-                let finalAmount = amountSelect.value === 'custom' ? customAmountInput.value : amountSelect.value;
-                if (!finalAmount || parseFloat(finalAmount) < 0.5) finalAmount = "0.50"; 
-                
-                return actions.order.create({
-                    purchase_units: [{ amount: { value: parseFloat(finalAmount).toFixed(2) } }]
-                });
-            },
-            onApprove: function(data, actions) {
-                return actions.order.capture().then(function(details) {
-                    amountSelect.style.display = 'none';
-                    customAmountInput.style.display = 'none';
-                    paypalContainer.style.display = 'none';
-                    
-                    successMsg.style.display = 'block';
-                    downloadBtn.style.display = 'block';
-                });
-            }
-        }).render('#paypal-button-container');
-    }
-
-    // 4. Recargar el SDK de PayPal según el idioma
-    function loadPayPalSDK(lang, callback) {
-        const scriptId = 'paypal-sdk-script';
-        let oldScript = document.getElementById(scriptId);
-        
-        if (oldScript) {
-            oldScript.remove();
-            if (window.paypal) delete window.paypal; 
-        }
-        
-        paypalContainer.innerHTML = '';
-        
-        const locale = locales[lang] || 'en_US';
-        const script = document.createElement('script');
-        script.id = scriptId;
-        script.src = `https://www.paypal.com/sdk/js?client-id=BAAVNxy3Tb2YimilSFmYtRneRHtNa9WqZwfcVXSwpX88LHG9OCSn7hwPMTassgMIf5oyVHms5YdsmQpUZk&currency=EUR&locale=${locale}`;
-        
-        script.onload = () => {
-            renderPayPal();
-            if (callback) callback();
-        };
-        document.body.appendChild(script);
-    }
-
-    // 5. Actualizar interfaz según el idioma seleccionado
-    function updatePayPalLanguage() {
-        let lang = getLang();
-        
-        document.getElementById('pp-title').innerText = translations[lang].title;
-        document.getElementById('pp-subtitle').innerText = translations[lang].subtitle;
-        document.getElementById('pp-free').innerText = translations[lang].free;
-        document.getElementById('pp-other-amount').innerText = translations[lang].other;
-        customAmountInput.placeholder = translations[lang].placeholder;
-        downloadBtn.innerText = translations[lang].download;
-        successMsg.innerText = translations[lang].success;
-
-        loadPayPalSDK(lang, () => {
-            updateView();
-        });
-    }
-
-    amountSelect.addEventListener('change', updateView);
-    
-    const pageLangSelector = document.getElementById('languageSelector');
-    if (pageLangSelector) {
-        pageLangSelector.addEventListener('change', () => {
-            setTimeout(updatePayPalLanguage, 100);
-        });
-    }
-
-    updatePayPalLanguage(); 
-});
-</script>
-<!-- ================= FIN WIDGET PAYPAL MULTI-IDIOMA ================= -->
 </li>
 </ul>
-<p style="font-size: 14px; color: #888;"><em id="txt_reqNote">* Puedes visualizar nuestros productos</em></p>
+
+
 <h2 id="txt_h2_step1">PASO 1: Preparación de la SD o USB</h2>
 <ol>
 <li id="txt_s1_1">Descarga los archivos del emulador desde la sección de requisitos y extrae la carpeta en la raíz de tu SD o disco duro USB.</li>
@@ -690,8 +607,7 @@ document.addEventListener("DOMContentLoaded", () => {
       txt_req1: "Una consola Nintendo Wii modificada (con Homebrew Channel).", 
       txt_req2: "Una tarjeta SD o USB donde colocar los archivos y tus juegos.", 
       txt_req3: "Archivos mGBA versión 0.10.5", 
-      txt_reqBtn: "Descargar Archivos", 
-      txt_reqNote: "* Puedes visualizar nuestros <a href='../productos.html' class='mini-btn'>productos</a>",
+      txt_reqBtn: "Descargar Archivos",
       
       txt_h2_step1: "PASO 1: Preparación de la SD o USB",
       txt_s1_1: "Descarga los archivos del emulador desde la sección de requisitos y extrae la carpeta en la raíz de tu SD o USB.", 
@@ -715,8 +631,7 @@ document.addEventListener("DOMContentLoaded", () => {
       txt_req1: "A homebrewed Nintendo Wii console (with Homebrew Channel).", 
       txt_req2: "An SD card or USB drive to place the files and your games.", 
       txt_req3: "mGBA files version 0.10.5", 
-      txt_reqBtn: "Download Files", 
-      txt_reqNote: "* You can check our <a href='../productos.html' class='mini-btn'>products</a>",
+      txt_reqBtn: "Download Files",
       
       txt_h2_step1: "STEP 1: Preparing your SD or USB",
       txt_s1_1: "Download the emulator files from the requirements section and extract the folder to the root of your SD or USB.", 
@@ -735,7 +650,7 @@ document.addEventListener("DOMContentLoaded", () => {
       txt_tag: "WII",
       txt_title: "Comment installer l'émulateur mGBA sur Wii",
       txt_alert1: "<strong>⚠️ Important:</strong> L'émulateur prend en charge les fichiers .gba, .gbc et .gb. Il peut être utilisé sur SD et USB (dans n'importe quel chemin).",
-      txt_h2_req: "Exigences", txt_req1: "Une console Nintendo Wii modifiée.", txt_req2: "Une carte SD ou clé USB.", txt_req3: "Fichiers mGBA 0.10.5", txt_reqBtn: "Télécharger les Fichiers", txt_reqNote: "* Découvrez nos <a href='../productos.html' class='mini-btn'>produits</a>",
+      txt_h2_req: "Exigences", txt_req1: "Une console Nintendo Wii modifiée.", txt_req2: "Une carte SD ou clé USB.", txt_req3: "Fichiers mGBA 0.10.5", txt_reqBtn: "Télécharger les Fichiers",
       txt_h2_step1: "ÉTAPE 1 : Préparation de la carte SD/USB", txt_s1_1: "Téléchargez les fichiers de l'émulateur et extrayez-les à la racine de votre SD ou USB.", txt_s1_2: "Créez un dossier pour placer vos jeux.",
       txt_h2_step2: "ÉTAPE 2 : Utilisation et Commandes", txt_s2_1: "Lancez mGBA depuis la chaîne Homebrew. Avec la Wiimote, le bouton 1 est 'B' et le bouton 2 est 'A'.",
       txt_alert2: "<strong>✅ Félicitations!</strong> Profitez de vos jeux. Consultez la <a href='https://wiki.gbatemp.net/wiki/MGBAWii' target='_blank' style='color:#fff; text-decoration:underline;'>Liste des Jeux Compatibles</a>.", txt_footer: "Profitez de Pokémon, Zelda et plus sur votre console Wii !"
@@ -747,7 +662,7 @@ document.addEventListener("DOMContentLoaded", () => {
       txt_tag: "WII",
       txt_title: "Wie man den mGBA-Emulator auf Wii installiert",
       txt_alert1: "<strong>⚠️ Wichtig:</strong> Der Emulator unterstützt .gba-, .gbc- und .gb-Dateien von SD oder USB in jedem beliebigen Pfad.",
-      txt_h2_req: "Anforderungen", txt_req1: "Eine gemoddete Nintendo Wii Konsole.", txt_req2: "Eine SD-Karte oder USB-Laufwerk.", txt_req3: "mGBA-Dateien 0.10.5", txt_reqBtn: "Dateien herunterladen", txt_reqNote: "* Sieh dir unsere <a href='../productos.html' class='mini-btn'>Produkte</a> an",
+      txt_h2_req: "Anforderungen", txt_req1: "Eine gemoddete Nintendo Wii Konsole.", txt_req2: "Eine SD-Karte oder USB-Laufwerk.", txt_req3: "mGBA-Dateien 0.10.5", txt_reqBtn: "Dateien herunterladen",
       txt_h2_step1: "SCHRITT 1: SD oder USB vorbereiten", txt_s1_1: "Lade die Emulator-Dateien herunter und entpacke sie in das Stammverzeichnis deiner SD oder USB.", txt_s1_2: "Erstelle einen Ordner für deine Spiele.",
       txt_h2_step2: "SCHRITT 2: Verwendung und Steuerung", txt_s2_1: "Starte mGBA über den Homebrew Channel. Mit der Wiimote ist Taste 1 'B' und Taste 2 'A'.",
       txt_alert2: "<strong>✅ Glückwunsch!</strong> Überprüfe die <a href='https://wiki.gbatemp.net/wiki/MGBAWii' target='_blank' style='color:#fff; text-decoration:underline;'>Kompatibilitätsliste</a> für weitere Details.", txt_footer: "Viel Spaß mit Pokémon, Zelda und mehr auf deiner Wii!"
@@ -759,7 +674,7 @@ document.addEventListener("DOMContentLoaded", () => {
       txt_tag: "WII",
       txt_title: "Come installare l'emulatore mGBA su Wii",
       txt_alert1: "<strong>⚠️ Importante:</strong> L'emulatore consente di caricare file .gba, .gbc e .gb da SD o USB (in qualsiasi percorso).",
-      txt_h2_req: "Requisiti", txt_req1: "Una console Nintendo Wii modificata.", txt_req2: "Una scheda SD o unità USB.", txt_req3: "File mGBA 0.10.5", txt_reqBtn: "Scarica File", txt_reqNote: "* Guarda i nostri <a href='../productos.html' class='mini-btn'>prodotti</a>",
+      txt_h2_req: "Requisiti", txt_req1: "Una console Nintendo Wii modificata.", txt_req2: "Una scheda SD o unità USB.", txt_req3: "File mGBA 0.10.5", txt_reqBtn: "Scarica File",
       txt_h2_step1: "PASSO 1: Preparazione di SD o USB", txt_s1_1: "Scarica i file dell'emulatore ed estraili nella root della tua SD o USB.", txt_s1_2: "Crea una cartella per i tuoi giochi.",
       txt_h2_step2: "PASSO 2: Uso e Comandi", txt_s2_1: "Avvia mGBA dal Homebrew Channel. Usando il Wiimote, il tasto 1 è 'B' e il tasto 2 è 'A'.",
       txt_alert2: "<strong>✅ Congratulazioni!</strong> Consulta la <a href='https://wiki.gbatemp.net/wiki/MGBAWii' target='_blank' style='color:#fff; text-decoration:underline;'>Lista dei Giochi Compatibili</a>.", txt_footer: "Divertiti con Pokémon, Zelda e altri classici sulla tua Wii!"
@@ -771,7 +686,7 @@ document.addEventListener("DOMContentLoaded", () => {
       txt_tag: "WII",
       txt_title: "Como instalar o emulador mGBA no Wii",
       txt_alert1: "<strong>⚠️ Importante:</strong> O emulador permite carregar arquivos .gba, .gbc e .gb a partir de um SD ou USB em qualquer pasta.",
-      txt_h2_req: "Requisitos", txt_req1: "Um console Nintendo Wii desbloqueado.", txt_req2: "Um cartão SD ou pendrive USB.", txt_req3: "Arquivos mGBA 0.10.5", txt_reqBtn: "Baixar Arquivos", txt_reqNote: "* Confira nossos <a href='../productos.html' class='mini-btn'>produtos</a>",
+      txt_h2_req: "Requisitos", txt_req1: "Um console Nintendo Wii desbloqueado.", txt_req2: "Um cartão SD ou pendrive USB.", txt_req3: "Arquivos mGBA 0.10.5", txt_reqBtn: "Baixar Arquivos",
       txt_h2_step1: "PASSO 1: Preparando o SD ou USB", txt_s1_1: "Baixe os arquivos do emulador e extraia na raiz do seu SD ou USB.", txt_s1_2: "Crie uma pasta para os seus jogos.",
       txt_h2_step2: "PASSO 2: Uso e Controles", txt_s2_1: "Inicie o mGBA pelo Homebrew Channel. Ao usar o Wiimote, o botão 1 funciona como 'B' e o botão 2 como 'A'.",
       txt_alert2: "<strong>✅ Parabéns!</strong> Verifique a <a href='https://wiki.gbatemp.net/wiki/MGBAWii' target='_blank' style='color:#fff; text-decoration:underline;'>Lista de Jogos Compatíveis</a> para detalhes.", txt_footer: "Divirta-se com Pokémon, Zelda e mais no seu Wii!"
@@ -783,7 +698,7 @@ document.addEventListener("DOMContentLoaded", () => {
       txt_tag: "WII",
       txt_title: "WiiでmGBAエミュレーターをインストールする方法",
       txt_alert1: "<strong>⚠️ 重要:</strong> エミュレーターは.gba、.gbc、.gbファイルをサポートし、SDやUSBの任意のパスから読み込めます。",
-      txt_h2_req: "要件", txt_req1: "改造済みのNintendo Wiiコンソール。", txt_req2: "SDカードまたはUSBドライブ。", txt_req3: "mGBAファイル 0.10.5", txt_reqBtn: "ファイルをダウンロード", txt_reqNote: "* 当社の<a href='../productos.html' class='mini-btn'>製品</a>をチェックできます",
+      txt_h2_req: "要件", txt_req1: "改造済みのNintendo Wiiコンソール。", txt_req2: "SDカードまたはUSBドライブ。", txt_req3: "mGBAファイル 0.10.5", txt_reqBtn: "ファイルをダウンロード",
       txt_h2_step1: "ステップ 1：SDまたはUSBの準備", txt_s1_1: "エミュレーターファイルをダウンロードし、SDまたはUSBのルートに抽出します。", txt_s1_2: "ゲームを入れるフォルダーを作成します。",
       txt_h2_step2: "ステップ 2：Wiiでの使用と操作", txt_s2_1: "Homebrew ChannelからmGBAを起動します。Wiimoteを使用する場合、ボタン1が「B」、ボタン2が「A」になります。",
       txt_alert2: "<strong>✅ おめでとうございます！</strong> 詳細は<a href='https://wiki.gbatemp.net/wiki/MGBAWii' target='_blank' style='color:#fff; text-decoration:underline;'>互換性のあるゲームリスト</a>を確認してください。", txt_footer: "Wiiでポケモン、ゼルダなどを楽しんでください！"
@@ -795,83 +710,165 @@ document.addEventListener("DOMContentLoaded", () => {
       txt_tag: "WII",
       txt_title: "Wii에 mGBA 에뮬레이터 설치하는 방법",
       txt_alert1: "<strong>⚠️ 중요:</strong> 에뮬레이터는 .gba, .gbc 및 .gb 파일을 지원하며 SD 또는 USB의 모든 경로에서 사용할 수 있습니다.",
-      txt_h2_req: "요구 사항", txt_req1: "개조된 Nintendo Wii 콘솔.", txt_req2: "SD 카드 또는 USB 드라이브.", txt_req3: "mGBA 파일 0.10.5", txt_reqBtn: "파일 다운로드", txt_reqNote: "* <a href='../productos.html' class='mini-btn'>제품</a>을 확인할 수 있습니다.",
+      txt_h2_req: "요구 사항", txt_req1: "개조된 Nintendo Wii 콘솔.", txt_req2: "SD 카드 또는 USB 드라이브.", txt_req3: "mGBA 파일 0.10.5", txt_reqBtn: "파일 다운로드",
       txt_h2_step1: "1단계: SD 또는 USB 준비", txt_s1_1: "에뮬레이터 파일을 다운로드하여 SD 또는 USB의 루트에 압축을 풉니다.", txt_s1_2: "게임을 넣을 폴더를 만듭니다.",
       txt_h2_step2: "2단계: Wii에서 사용 및 컨트롤", txt_s2_1: "Homebrew Channel에서 mGBA를 실행합니다. Wiimote를 사용할 때 버튼 1은 'B'이고 버튼 2는 'A'입니다.",
       txt_alert2: "<strong>✅ 축하합니다!</strong> 자세한 내용은 <a href='https://wiki.gbatemp.net/wiki/MGBAWii' target='_blank' style='color:#fff; text-decoration:underline;'>호환 게임 목록</a>을 확인하세요.", txt_footer: "Wii에서 포켓몬, 젤다 등을 즐겨보세요!"
     }
   };
 
-  /* ================= LÓGICA CORE (NO TOCAR) ================= */
-  let idiomaActual = 'en'; 
-  let accessGranted = false;
-  let s1 = false; let s2 = false; let accessProductsData = [];
-
-  function comprobarAccesoTemporal() {
-      const tokenGuardado = localStorage.getItem("_lp_auth_tk");
-      const tokenValidoHoy = btoa("lapresa_secreto_" + new Date().toDateString());
-      if (tokenGuardado === tokenValidoHoy) { accessGranted = true; } else { localStorage.removeItem("_lp_auth_tk"); accessGranted = false; }
-  }
+  /* ================= LÓGICA PRINCIPAL SIN BLOQUEO DE ENTRADA ================= */
+  let idiomaActual = 'es';
+  let guideProductsData = [];
+  let guideProductsDeck = [];
+  let guideProductsCursor = 0;
+  let guideProductsTimer = null;
 
   function iniciarAppPrincipal() {
-      document.getElementById('mainHub').style.display = 'block';
-      setTimeout(() => document.getElementById('mainHub').style.opacity = '1', 50);
+      const hub = document.getElementById('mainHub');
+      if (hub) { hub.style.display = 'block'; hub.style.opacity = '1'; }
       cargarSidebar();
   }
 
-  document.getElementById('disney-btn1').onclick = function() {
-      if(s1) return; const btn = this; window.open("https://www.youtube.com/channel/UCJbYmHLNcrPUUA9oyBGtsKw/join", "_blank");
-      btn.innerText = "⏳ Verificando..."; btn.style.opacity = "0.7";
-      setTimeout(() => { s1 = true; btn.classList.add('disney-step-done'); btn.innerText = "✅"; btn.style.opacity = "1"; checkProgressDisney(); }, 60000);
-  };
-
-  document.getElementById('disney-btn2').onclick = function() {
-      if(s2) return;
-      const container = document.getElementById('disneyProductsContainer');
-      container.style.display = (container.style.display === "grid") ? "none" : "grid";
-  };
-
-async function cargarProductosDisney() {
-      const base = 'https://raw.githubusercontent.com/Kelonio-hub/Link-3DS/main/productos/';
-      let all = [];
-      for (let f of ['switch.json', 'ps5.json', 'sd_usb.json', '3ds.json']) { 
-          try { 
-              let res = await fetch(base + f + '?t=' + Date.now(), { cache: "no-store" }); 
-              if (res.ok) { 
-                  let data = await res.json(); 
-                  all = all.concat(Array.isArray(data) ? data : Object.values(data)); 
-              } 
-          } catch(e){}
+  function mezclarProductos(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copia[i], copia[j]] = [copia[j], copia[i]];
       }
-      if (all.length >= 3) { all.sort(() => 0.5 - Math.random()); accessProductsData = all.slice(0, 6); renderProductosDisney(); } 
+      return copia;
   }
 
-  function renderProductosDisney() {
-      const cont = document.getElementById('disneyProductsContainer'); cont.innerHTML = '';
-      accessProductsData.forEach(p => {
-          let title = (typeof p.label === 'string') ? p.label : (p.label ? (p.label[idiomaActual] || p.label['en'] || p.label['es'] || 'Producto') : 'Producto');
-          const img = p.img || 'https://raw.githubusercontent.com/Kelonio-hub/Archivos-Kelonio/main/img/Logo%20Zip.png';
-          let url = p.url || '#'; if (url !== '#' && !url.includes('tag=')) url += (url.includes('?')?'&':'?') + 'tag=kelonio-21';
-          const div = document.createElement('div'); div.className = 'disney-aw-product';
-          div.innerHTML = `<img src="${img}"><span>${title}</span><div class="disney-choose-badge">ELEGIR</div>`;
-          div.onclick = () => { window.open(url, "_blank"); completarSorteoDisney(); };
-          cont.appendChild(div);
+  function idiomaProductosActual() {
+      const saved = (localStorage.getItem('preferredLanguage') || idiomaActual || 'es').slice(0, 2).toLowerCase();
+      return ['es','en','fr','de','it','pt','ja','ko'].includes(saved) ? saved : 'en';
+  }
+
+  function traducirEtiquetaProducto(producto) {
+      if (typeof producto.label === 'string') return producto.label;
+      if (producto.label && typeof producto.label === 'object') {
+          const lang = idiomaProductosActual();
+          return producto.label[lang] || producto.label.en || producto.label.es || 'Producto';
+      }
+      return producto.name || 'Producto';
+  }
+
+  function actualizarTextosCarrusel() {
+      const lang = idiomaProductosActual();
+      const textos = {
+          es: { title: 'Productos recomendados', all: 'Ver todos', productCta: 'Miles de productos en Amazon', primeText: 'Contribuye haciéndote con Amazon Prime desde nuestro enlace.', primeButton: 'Hazte Prime' },
+          en: { title: 'Recommended products', all: 'View all', productCta: 'Thousands of products on Amazon', primeText: 'Support us by signing up for Amazon Prime through our link.', primeButton: 'Join Prime' },
+          fr: { title: 'Produits recommandés', all: 'Tout voir', productCta: 'Des milliers de produits sur Amazon', primeText: 'Soutenez-nous en souscrivant à Amazon Prime via notre lien.', primeButton: 'S’abonner à Prime' },
+          de: { title: 'Empfohlene Produkte', all: 'Alle ansehen', productCta: 'Tausende Produkte auf Amazon', primeText: 'Unterstütze uns, indem du Amazon Prime über unseren Link abonnierst.', primeButton: 'Prime abonnieren' },
+          it: { title: 'Prodotti consigliati', all: 'Vedi tutti', productCta: 'Migliaia di prodotti su Amazon', primeText: 'Sostienici sottoscrivendo Amazon Prime tramite il nostro link.', primeButton: 'Iscriviti a Prime' },
+          pt: { title: 'Produtos recomendados', all: 'Ver todos', productCta: 'Milhares de produtos na Amazon', primeText: 'Apoie-nos ao aderir ao Amazon Prime através do nosso link.', primeButton: 'Aderir ao Prime' },
+          ja: { title: 'おすすめ商品', all: 'すべて見る', productCta: 'Amazonの豊富な商品', primeText: '当サイトのリンクから Amazon Prime に登録して、活動を応援してください。', primeButton: 'Primeに登録' },
+          ko: { title: '추천 상품', all: '모두 보기', productCta: '아마존의 수많은 상품', primeText: '저희 링크를 통해 Amazon Prime에 가입하여 응원해 주세요.', primeButton: 'Prime 가입' }
+      }[lang] || {
+          title: 'Recommended products', all: 'View all', productCta: 'Thousands of products on Amazon',
+          primeText: 'Support us by signing up for Amazon Prime through our link.', primeButton: 'Join Prime'
+      };
+      const title = document.getElementById('guideProductsTitle');
+      const all = document.getElementById('guideProductsAll');
+      const primeText = document.getElementById('guidePrimeSupportText');
+      const primeButton = document.getElementById('guidePrimeSupportButton');
+      if (title) title.textContent = textos.title;
+      if (all) all.textContent = textos.all;
+      if (primeText) primeText.textContent = textos.primeText;
+      if (primeButton) primeButton.textContent = textos.primeButton;
+      return textos.productCta;
+  }
+
+  function prepararSiguienteGrupoProductos() {
+      const cantidad = Math.min(3, guideProductsData.length);
+      if (guideProductsCursor >= guideProductsDeck.length || guideProductsCursor + cantidad > guideProductsDeck.length) {
+          const anterior = guideProductsDeck.length ? guideProductsDeck[guideProductsDeck.length - 1] : null;
+          guideProductsDeck = mezclarProductos(guideProductsData);
+          if (anterior && guideProductsDeck.length > 1 && guideProductsDeck[0] === anterior) {
+              [guideProductsDeck[0], guideProductsDeck[1]] = [guideProductsDeck[1], guideProductsDeck[0]];
+          }
+          guideProductsCursor = 0;
+      }
+      const grupo = guideProductsDeck.slice(guideProductsCursor, guideProductsCursor + cantidad);
+      guideProductsCursor += cantidad;
+      return grupo;
+  }
+
+  function renderGuideProducts(advance = false) {
+      const cont = document.getElementById('guideProductsGrid');
+      if (!cont || !guideProductsData.length) return;
+      const cta = actualizarTextosCarrusel();
+      const group = advance ? prepararSiguienteGrupoProductos() : (guideProductsDeck.length ? guideProductsDeck.slice(0, Math.min(3, guideProductsDeck.length)) : []);
+      if (!group.length) return;
+      cont.innerHTML = '';
+      group.forEach(producto => {
+          const card = document.createElement('a');
+          card.className = 'kelonio-product-card';
+          let url = typeof producto.url === 'string' ? producto.url : '#';
+          if (url !== '#' && !url.includes('tag=')) url += (url.includes('?') ? '&' : '?') + 'tag=kelonio-21';
+          card.href = url;
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer sponsored';
+          const image = document.createElement('img');
+          image.src = producto.img || 'https://raw.githubusercontent.com/Kelonio-hub/Archivos-Kelonio/main/img/Logo%20Zip.png';
+          image.alt = traducirEtiquetaProducto(producto);
+          image.loading = 'lazy';
+          image.onerror = function() { this.style.visibility = 'hidden'; };
+          const name = document.createElement('span');
+          name.className = 'kelonio-product-name';
+          name.textContent = traducirEtiquetaProducto(producto);
+          const linkText = document.createElement('span');
+          linkText.className = 'kelonio-product-cta';
+                linkText.innerHTML = '<svg class="kelonio-amazon-logo" viewBox="0 0 76 24" aria-hidden="true"><text x="2" y="15" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="-1">amazon</text><path d="M10 19 C25 27 51 27 67 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M62 17 L68 18 L65 23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+          linkText.querySelector('span').textContent = cta;
+          card.append(image, name, linkText);
+          cont.appendChild(card);
       });
   }
 
-  function completarSorteoDisney() {
-      if(s2) return; s2 = true;
-      const btn2 = document.getElementById('disney-btn2'); btn2.classList.add('disney-step-done'); btn2.innerText = "✅";
-      document.getElementById('disneyProductsContainer').style.display = "none"; checkProgressDisney();
+  async function cargarProductosGuia() {
+      const cont = document.getElementById('guideProductsGrid');
+      if (!cont) return;
+      actualizarTextosCarrusel();
+      const cacheKey = 'kelonio_guide_products_cache_v1';
+      let cached = null;
+      try {
+          const raw = localStorage.getItem(cacheKey);
+          if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.items) && Date.now() - parsed.time < 6 * 60 * 60 * 1000) cached = parsed.items;
+          }
+      } catch (e) { localStorage.removeItem(cacheKey); }
+      const base = 'https://raw.githubusercontent.com/Kelonio-hub/Link-3DS/main/productos/';
+      let all = cached || [];
+      if (!cached) {
+          try {
+              const files = ['switch.json', 'ps5.json', 'sd_usb.json', '3ds.json'];
+              const results = await Promise.all(files.map(async file => {
+                  const response = await fetch(base + file, { cache: 'no-store' });
+                  if (!response.ok) return [];
+                  const data = await response.json();
+                  return Array.isArray(data) ? data : Object.values(data || {});
+              }));
+              all = results.flat().filter(p => p && typeof p === 'object' && p.url);
+              if (all.length) localStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), items: all }));
+          } catch (e) { console.warn('No se pudo cargar el catálogo de productos.', e); }
+      }
+      guideProductsData = all;
+      if (!guideProductsData.length) {
+          cont.innerHTML = '<div class="kelonio-products-loading">No se han podido cargar los productos.</div>';
+          return;
+      }
+      guideProductsDeck = mezclarProductos(guideProductsData);
+      guideProductsCursor = 0;
+      renderGuideProducts(true);
+      if (guideProductsTimer) clearInterval(guideProductsTimer);
+      guideProductsTimer = setInterval(() => {
+          const section = document.getElementById('guideProductsSection');
+          if (!document.hidden && section) renderGuideProducts(true);
+      }, 10000);
   }
 
-  function checkProgressDisney() {
-      let count = (s1 ? 1 : 0) + (s2 ? 1 : 0); document.getElementById('disney-progress').style.width = (count * 50) + "%";
-      if (count === 2) {
-          localStorage.setItem("_lp_auth_tk", btoa("lapresa_secreto_" + new Date().toDateString()));
-          setTimeout(() => { const overlay = document.getElementById('accessWallOverlay'); overlay.style.opacity = '0'; setTimeout(() => { overlay.style.display = 'none'; iniciarAppPrincipal(); }, 500); }, 800);
-      }
-  }
 
   const themeDotsContainer = document.getElementById('themeDots');
   const paletaTemas = { rojo: { hex: '#e50914', rgb: '229, 9, 20' }, naranja: { hex: '#ff6600', rgb: '255, 102, 0' }, amarillo: { hex: '#ffcc00', rgb: '255, 204, 0' }, verde: { hex: '#2ecc71', rgb: '46, 204, 113' }, azul: { hex: '#00aaff', rgb: '0, 170, 255' }, violeta: { hex: '#9b59b6', rgb: '155, 89, 182' }, rosa: { hex: '#ff80ab', rgb: '255, 128, 171' } };
@@ -968,8 +965,8 @@ async function cargarProductosDisney() {
     
     selector.addEventListener('change', e => {
       idiomaActual = e.target.value; localStorage.setItem('preferredLanguage', idiomaActual); updateLanguage();
-      if(accessProductsData.length > 0) renderProductosDisney();
-      if(accessGranted) cargarSidebar(); 
+      if(guideProductsData.length > 0) renderGuideProducts(false);
+      cargarSidebar(); 
     });
   }
 
@@ -1165,7 +1162,7 @@ async function cargarProductosDisney() {
 
   const mybutton = document.getElementById("backToTopBtn");
   window.onscroll = function() { mybutton.style.display = (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) ? "block" : "none"; };
-  window.onload = () => { initThemeDots(); createLanguageSelector(); updateLanguage(); comprobarAccesoTemporal(); if(accessGranted) { iniciarAppPrincipal(); } else { document.getElementById('accessWallOverlay').style.display = 'flex'; cargarProductosDisney(); } };
+  window.onload = () => { initThemeDots(); createLanguageSelector(); updateLanguage(); iniciarAppPrincipal(); cargarProductosGuia(); };
 </script>
 <script id="mobile-enhancer">
             function adaptarLetraTitulo() {
@@ -1250,5 +1247,348 @@ async function cargarProductosDisney() {
             setTimeout(adaptarLetraTitulo, 300);
             setTimeout(adaptarLetraTitulo, 600);
             </script>
+
+
+<div class="kelonio-modal" id="memberGateModal" aria-hidden="true">
+  <div class="kelonio-modal-backdrop" onclick="closeMemberGate()"></div>
+  <section class="kelonio-modal-card" role="dialog" aria-modal="true" aria-labelledby="memberGateTitle">
+    <button class="kelonio-modal-close" type="button" onclick="closeMemberGate()" aria-label="Cerrar">×</button>
+    <div class="kelonio-modal-mark" aria-hidden="true">♥</div>
+    <h2 id="memberGateTitle">Descargas para suscriptores</h2>
+    <p id="memberGateText">Para descargar estos archivos, hazte suscriptor del canal de YouTube.</p>
+    <div class="kelonio-modal-actions">
+      <button class="kelonio-primary-action" id="memberJoinButton" type="button" onclick="openYouTubeMembers()">Hacerme suscriptor</button>
+    </div>
+    <p class="kelonio-modal-waiting" id="memberGateWaiting" role="status" aria-live="polite" style="display:none"></p>
+    <p class="kelonio-modal-fallback" id="memberGateFallback" style="display:none"><a id="memberGateFallbackLink" href="#" target="_blank" rel="noopener noreferrer">Abrir archivo</a></p>
+  </section>
+</div>
+
+<div class="kelonio-modal" id="paypalSupportModal" aria-hidden="true">
+  <div class="kelonio-modal-backdrop" onclick="closePayPalSupport()"></div>
+  <section class="kelonio-modal-card kelonio-paypal-card" role="dialog" aria-modal="true" aria-labelledby="paypalModalTitle">
+    <button class="kelonio-modal-close" type="button" onclick="closePayPalSupport()" aria-label="Cerrar">×</button>
+    <div class="kelonio-paypal-brand"><span class="kelonio-paypal-p">P</span><strong>PayPal</strong></div>
+    <h2 id="paypalModalTitle">Apoya a La Presa</h2>
+    <p id="paypalModalSubtitle">Tu aportación es voluntaria y no condiciona el acceso a las descargas.</p>
+    <label class="kelonio-paypal-label" for="paypalModalAmount" id="paypalAmountLabel">Elige una cantidad</label>
+    <select id="paypalModalAmount">
+      <option value="1">1,00 €</option><option value="3" selected>3,00 €</option><option value="5">5,00 €</option><option value="10">10,00 €</option><option value="20">20,00 €</option><option value="custom" id="paypalModalOther">Otro importe</option>
+    </select>
+    <input id="paypalModalCustomAmount" type="number" min="0.50" step="0.50" placeholder="Importe en EUR" style="display:none"/>
+    <div id="paypalModalButtons"></div>
+    <p class="kelonio-paypal-result" id="paypalModalResult" role="status" aria-live="polite"></p>
+    <button class="kelonio-secondary-action kelonio-close-paypal" type="button" onclick="closePayPalSupport()" id="paypalModalClose">Cerrar</button>
+  </section>
+</div>
+<script id="kelonio-membership-and-support">
+(function () {
+  const JOIN_URL = 'https://www.youtube.com/channel/UCJbYmHLNcrPUUA9oyBGtsKw/join';
+  const ACCESS_KEY = 'kelonio_subscriber_access_expires';
+  const ACCESS_DURATION_MS = 24 * 60 * 60 * 1000;
+  const YOUTUBE_WAIT_MS = 60 * 1000;
+
+  const memberText = {
+    es: { title:'Descargas para suscriptores', description:'Para descargar estos archivos, hazte suscriptor del canal de YouTube.', join:'Hacerme suscriptor', waiting:'Comprobando suscripción. Tenga paciencia (máximo 2 minutos).', fallback:'La ventana de descarga se ha bloqueado. Pulsa aquí para abrir el archivo.', fallbackLink:'Abrir archivo', note:'Para descargar estos archivos, es necesario ser suscriptor del canal de YouTube.', download:'Descargar archivos' },
+    en: { title:'Downloads for subscribers', description:'To download these files, subscribe to the YouTube channel.', join:'Subscribe to the channel', waiting:'Checking subscription. Please wait (up to 2 minutes).', fallback:'The download window was blocked. Click here to open the file.', fallbackLink:'Open file', note:'You must be subscribed to the YouTube channel to download these files.', download:'Download files' },
+    fr: { title:'Téléchargements pour les abonnés', description:'Pour télécharger ces fichiers, abonnez-vous à la chaîne YouTube.', join:'M’abonner', waiting:'Vérification de l’abonnement. Veuillez patienter (2 minutes maximum).', fallback:'La fenêtre de téléchargement a été bloquée. Cliquez ici pour ouvrir le fichier.', fallbackLink:'Ouvrir le fichier', note:'Vous devez être abonné à la chaîne YouTube pour télécharger ces fichiers.', download:'Télécharger les fichiers' },
+    de: { title:'Downloads für Abonnenten', description:'Um diese Dateien herunterzuladen, abonniere den YouTube-Kanal.', join:'Kanal abonnieren', waiting:'Mitgliedschaft wird überprüft. Bitte warten Sie (maximal 2 Minuten).', fallback:'Das Downloadfenster wurde blockiert. Klicke hier, um die Datei zu öffnen.', fallbackLink:'Datei öffnen', note:'Du musst den YouTube-Kanal abonniert haben, um diese Dateien herunterzuladen.', download:'Dateien herunterladen' },
+    it: { title:'Download per gli iscritti', description:'Per scaricare questi file, iscriviti al canale YouTube.', join:'Iscriviti al canale', waiting:'Verifica dell’iscrizione in corso. Attendi (massimo 2 minuti).', fallback:'La finestra di download è stata bloccata. Clicca qui per aprire il file.', fallbackLink:'Apri file', note:'Per scaricare questi file devi essere iscritto al canale YouTube.', download:'Scarica i file' },
+    pt: { title:'Downloads para inscritos', description:'Para baixar estes arquivos, inscreva-se no canal do YouTube.', join:'Inscrever-me no canal', waiting:'A verificar a subscrição. Aguarde, por favor (máximo de 2 minutos).', fallback:'A janela de download foi bloqueada. Clique aqui para abrir o arquivo.', fallbackLink:'Abrir arquivo', note:'Para baixar estes arquivos, é necessário estar inscrito no canal do YouTube.', download:'Baixar arquivos' },
+    ja: { title:'チャンネル登録者向けダウンロード', description:'これらのファイルをダウンロードするには、YouTube チャンネルを登録してください。', join:'チャンネル登録', waiting:'登録状況を確認しています。お待ちください（最大2分）。', fallback:'ダウンロード用のウィンドウがブロックされました。ここをクリックしてファイルを開いてください。', fallbackLink:'ファイルを開く', note:'これらのファイルをダウンロードするには、YouTube チャンネルへの登録が必要です。', download:'ファイルをダウンロード' },
+    ko: { title:'구독자 다운로드', description:'파일을 다운로드하려면 YouTube 채널을 구독하세요.', join:'채널 구독하기', waiting:'구독을 확인하고 있습니다. 잠시 기다려 주세요(최대 2분).', fallback:'다운로드 창이 차단되었습니다. 여기를 눌러 파일을 여세요.', fallbackLink:'파일 열기', note:'파일을 다운로드하려면 YouTube 채널을 구독해야 합니다.', download:'파일 다운로드' }
+  };
+
+  const paypalText = {
+    es: ['Apoya a La Presa', 'Tu aportación es voluntaria y no condiciona el acceso a las descargas.', 'Elige una cantidad', 'Otro importe', 'Importe en EUR', 'Cerrar', 'Gracias por apoyar el proyecto. La aportación es independiente de las descargas.', 'No se pudo cargar PayPal. Comprueba tu conexión e inténtalo de nuevo.'],
+    en: ['Support La Presa', 'Your contribution is voluntary and does not affect access to downloads.', 'Choose an amount', 'Other amount', 'Amount in EUR', 'Close', 'Thank you for supporting the project. This contribution is separate from downloads.', 'PayPal could not be loaded. Check your connection and try again.'],
+    fr: ['Soutenir La Presa', 'Votre contribution est volontaire et ne conditionne pas l’accès aux téléchargements.', 'Choisissez un montant', 'Autre montant', 'Montant en EUR', 'Fermer', 'Merci de soutenir le projet. Cette contribution est indépendante des téléchargements.', 'PayPal n’a pas pu être chargé. Vérifiez votre connexion et réessayez.'],
+    de: ['La Presa unterstützen', 'Dein Beitrag ist freiwillig und hat keinen Einfluss auf den Downloadzugriff.', 'Betrag auswählen', 'Anderer Betrag', 'Betrag in EUR', 'Schließen', 'Danke für deine Unterstützung. Der Beitrag ist unabhängig von Downloads.', 'PayPal konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.'],
+    it: ['Sostieni La Presa', 'Il tuo contributo è volontario e non condiziona l’accesso ai download.', 'Scegli un importo', 'Altro importo', 'Importo in EUR', 'Chiudi', 'Grazie per il tuo sostegno. Il contributo è indipendente dai download.', 'Impossibile caricare PayPal. Controlla la connessione e riprova.'],
+    pt: ['Apoie La Presa', 'Sua contribuição é voluntária e não condiciona o acesso aos downloads.', 'Escolha um valor', 'Outro valor', 'Valor em EUR', 'Fechar', 'Obrigado por apoiar o projeto. A contribuição é independente dos downloads.', 'Não foi possível carregar o PayPal. Verifique a conexão e tente novamente.'],
+    ja: ['La Presaを支援', '寄付は任意であり、ダウンロードへのアクセスには影響しません。', '金額を選択', 'その他の金額', '金額（EUR）', '閉じる', 'プロジェクトを支援していただきありがとうございます。寄付とダウンロードは別です。', 'PayPalを読み込めませんでした。接続を確認して再試行してください。'],
+    ko: ['La Presa 후원하기', '후원은 자발적이며 다운로드 접근 조건과는 무관합니다.', '금액 선택', '기타 금액', '금액(EUR)', '닫기', '프로젝트를 후원해 주셔서 감사합니다. 후원은 다운로드와 별개입니다.', 'PayPal을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.']
+  };
+  const locales = { es:'es_ES', en:'en_US', fr:'fr_FR', de:'de_DE', it:'it_IT', pt:'pt_PT', ja:'ja_JP', ko:'ko_KR' };
+
+  let confirmed = hasValidAccess();
+  let pendingDownloadUrl = null;
+  let redirectTimer = null;
+  let paypalSdkPromise = null;
+  let paypalLoadedLocale = null;
+  let paypalRenderedLocale = null;
+
+  function getLang() {
+    const value = (localStorage.getItem('preferredLanguage') || document.documentElement.lang || navigator.language || 'es').slice(0,2).toLowerCase();
+    return memberText[value] ? value : 'es';
+  }
+
+  function hasValidAccess() {
+    try {
+      const expiresAt = Number(localStorage.getItem(ACCESS_KEY) || 0);
+      if (Number.isFinite(expiresAt) && expiresAt > Date.now()) return true;
+      localStorage.removeItem(ACCESS_KEY);
+    } catch (error) {
+      console.warn('No se pudo consultar el permiso de descarga:', error);
+    }
+    return false;
+  }
+
+  function grantAccessFor24Hours() {
+    const expiresAt = Date.now() + ACCESS_DURATION_MS;
+    try {
+      localStorage.setItem(ACCESS_KEY, String(expiresAt));
+    } catch (error) {
+      console.warn('No se pudo guardar el permiso de descarga:', error);
+    }
+    confirmed = true;
+  }
+
+  function updateMembershipText() {
+    const t = memberText[getLang()];
+    const map = { memberGateTitle:t.title, memberGateText:t.description, memberJoinButton:t.join };
+    const waiting = document.getElementById('memberGateWaiting');
+    if (waiting && !redirectTimer) waiting.textContent = t.waiting;
+    const fallbackLink = document.getElementById('memberGateFallbackLink');
+    if (fallbackLink) fallbackLink.textContent = t.fallbackLink;
+    Object.entries(map).forEach(([id,value]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    });
+    const downloadLink = document.getElementById('member-download-link');
+    if (downloadLink) downloadLink.textContent = t.download;
+    const downloadNote = document.getElementById('memberDownloadNote');
+    if (downloadNote) downloadNote.textContent = t.note;
+
+    const pay = paypalText[getLang()];
+    const paypalMap = { paypalModalTitle:pay[0], paypalModalSubtitle:pay[1], paypalAmountLabel:pay[2], paypalModalOther:pay[3], paypalModalClose:pay[5] };
+    Object.entries(paypalMap).forEach(([id,value]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    });
+    const input = document.getElementById('paypalModalCustomAmount');
+    if (input) input.placeholder = pay[4];
+    const result = document.getElementById('paypalModalResult');
+    if (result && result.dataset.state === 'success') result.textContent = pay[6];
+    const icon = document.getElementById('paypalBtn');
+    if (icon) icon.title = 'PayPal';
+  }
+
+  window.openMemberGate = function () {
+    updateMembershipText();
+    const waiting = document.getElementById('memberGateWaiting');
+    const fallback = document.getElementById('memberGateFallback');
+    const joinButton = document.getElementById('memberJoinButton');
+    if (waiting) waiting.style.display = 'none';
+    if (fallback) fallback.style.display = 'none';
+    if (joinButton) joinButton.disabled = false;
+    const modal = document.getElementById('memberGateModal');
+    if (modal) {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+  };
+
+  window.closeMemberGate = function () {
+    if (!redirectTimer) pendingDownloadUrl = null;
+    const modal = document.getElementById('memberGateModal');
+    if (modal) {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  };
+
+  window.openYouTubeMembers = function () {
+    if (!pendingDownloadUrl || redirectTimer) return;
+
+    const selectedUrl = pendingDownloadUrl;
+    const t = memberText[getLang()];
+    const joinButton = document.getElementById('memberJoinButton');
+    const waiting = document.getElementById('memberGateWaiting');
+    const fallback = document.getElementById('memberGateFallback');
+    const fallbackLink = document.getElementById('memberGateFallbackLink');
+
+    // Ambos destinos se preparan durante el clic para reducir el bloqueo de ventanas emergentes.
+    let youtubeTab = null;
+    let downloadTab = null;
+    try { youtubeTab = window.open(JOIN_URL, '_blank'); } catch (error) {}
+    if (youtubeTab) {
+      try { youtubeTab.opener = null; } catch (error) {}
+    }
+    try { downloadTab = window.open('about:blank', '_blank'); } catch (error) {}
+    if (downloadTab) {
+      try {
+        downloadTab.document.open();
+        downloadTab.document.write('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preparando descarga</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#171717;color:#eee;font:16px Arial,sans-serif;text-align:center"><p>La descarga se abrirá automáticamente en esta pestaña.<br>Gracias por esperar.</p></body></html>');
+        downloadTab.document.close();
+      } catch (error) {}
+    }
+
+    if (joinButton) joinButton.disabled = true;
+    if (waiting) {
+      waiting.textContent = t.waiting;
+      waiting.style.display = 'block';
+    }
+    if (fallback) fallback.style.display = 'none';
+
+    redirectTimer = window.setTimeout(function () {
+      pendingDownloadUrl = null;
+      redirectTimer = null;
+      grantAccessFor24Hours();
+
+      const modal = document.getElementById('memberGateModal');
+      const targetReady = downloadTab && !downloadTab.closed;
+      if (targetReady) {
+        try {
+          downloadTab.location.replace(selectedUrl);
+          if (modal) {
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        } catch (error) {
+          if (fallbackLink) fallbackLink.href = selectedUrl;
+          if (fallback) fallback.style.display = 'block';
+          if (waiting) waiting.textContent = t.fallback;
+        }
+      } else {
+        // Alternativa si el navegador bloquea la segunda pestaña o el usuario la cierra.
+        if (fallbackLink) fallbackLink.href = selectedUrl;
+        if (fallback) fallback.style.display = 'block';
+        if (waiting) waiting.textContent = t.fallback;
+        if (joinButton) joinButton.disabled = false;
+        if (modal) {
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+        }
+      }
+    }, YOUTUBE_WAIT_MS);
+  };
+
+  // Protege también los enlaces de descarga que se insertan dinámicamente
+  // cuando el visitante cambia el idioma de la guía.
+  document.addEventListener('click', function (event) {
+    const link = event.target && event.target.closest
+      ? event.target.closest('a.kelonio-download-link, a[href*="mediafire.com"], a[href*="mega.nz"]')
+      : null;
+    if (!link) return;
+    if (hasValidAccess()) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return;
+    }
+    event.preventDefault();
+    pendingDownloadUrl = (link.href || link.getAttribute('href') || '').trim();
+    window.openMemberGate();
+  }, true);
+
+  function renderPaypalButtons(lang) {
+    const container = document.getElementById('paypalModalButtons');
+    if (!container || !window.paypal) return;
+    container.innerHTML = '';
+    const amountSelect = document.getElementById('paypalModalAmount');
+    const customInput = document.getElementById('paypalModalCustomAmount');
+    const result = document.getElementById('paypalModalResult');
+    paypalRenderedLocale = locales[lang];
+    window.paypal.Buttons({
+      style: { layout:'vertical', color:'gold', shape:'rect', label:'paypal', height:44 },
+      createOrder: function (data,actions) {
+        let amount = amountSelect.value === 'custom' ? customInput.value : amountSelect.value;
+        let numeric = parseFloat(amount);
+        if (!Number.isFinite(numeric) || numeric < 0.5) numeric = 0.5;
+        return actions.order.create({ purchase_units:[{ amount:{ value:numeric.toFixed(2), currency_code:'EUR' } }] });
+      },
+      onApprove: function (data,actions) {
+        return actions.order.capture().then(function () {
+          result.dataset.state = 'success';
+          result.textContent = paypalText[getLang()][6];
+          amountSelect.style.display = 'none';
+          customInput.style.display = 'none';
+          container.style.display = 'none';
+        });
+      },
+      onError: function (error) {
+        console.error('PayPal error:', error);
+        result.dataset.state = 'error';
+        result.textContent = paypalText[getLang()][7];
+      }
+    }).render('#paypalModalButtons');
+  }
+
+  function ensurePaypalSdk(lang) {
+    const locale = locales[lang] || 'es_ES';
+    if (window.paypal && paypalLoadedLocale === locale) return Promise.resolve();
+    if (paypalSdkPromise && paypalLoadedLocale === locale) return paypalSdkPromise;
+    const existing = document.getElementById('kelonio-paypal-sdk');
+    if (existing) existing.remove();
+    try { if (window.paypal) delete window.paypal; } catch (error) {}
+    paypalLoadedLocale = locale;
+    paypalSdkPromise = new Promise((resolve,reject) => {
+      const script = document.createElement('script');
+      script.id = 'kelonio-paypal-sdk';
+      script.src = 'https://www.paypal.com/sdk/js?client-id=BAAVNxy3Tb2YimilSFmYtRneRHtNa9WqZwfcVXSwpX88LHG9OCSn7hwPMTassgMIf5oyVHms5YdsmQpUZk&currency=EUR&locale=' + locale;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+    return paypalSdkPromise;
+  }
+
+  window.openPayPalSupport = async function () {
+    updateMembershipText();
+    const modal = document.getElementById('paypalSupportModal');
+    if (modal) {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    const amount = document.getElementById('paypalModalAmount');
+    const custom = document.getElementById('paypalModalCustomAmount');
+    const container = document.getElementById('paypalModalButtons');
+    const result = document.getElementById('paypalModalResult');
+    if (amount) { amount.style.display = 'block'; amount.value = '3'; }
+    if (custom) { custom.value = ''; custom.style.display = 'none'; }
+    if (container) container.style.display = 'block';
+    if (result) { result.textContent = ''; result.dataset.state = ''; }
+    const lang = getLang();
+    try {
+      await ensurePaypalSdk(lang);
+      renderPaypalButtons(lang);
+    } catch (error) {
+      console.error('PayPal SDK load error:', error);
+      if (result) { result.textContent = paypalText[lang][7]; result.dataset.state = 'error'; }
+    }
+  };
+
+  window.closePayPalSupport = function () {
+    const modal = document.getElementById('paypalSupportModal');
+    if (modal) {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  };
+
+  const amount = document.getElementById('paypalModalAmount');
+  if (amount) amount.addEventListener('change', function () {
+    const custom = document.getElementById('paypalModalCustomAmount');
+    if (custom) custom.style.display = amount.value === 'custom' ? 'block' : 'none';
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      window.closeMemberGate();
+      window.closePayPalSupport();
+    }
+  });
+  const langSelector = document.getElementById('languageSelector');
+  if (langSelector) langSelector.addEventListener('change', function () {
+    setTimeout(function () {
+      updateMembershipText();
+      if (typeof actualizarTextosCarrusel === 'function') actualizarTextosCarrusel();
+      if (typeof renderGuideProducts === 'function') renderGuideProducts(false);
+    }, 100);
+  });
+  updateMembershipText();
+  window.addEventListener('load', updateMembershipText);
+})();
+</script>
 </body>
 </html>
