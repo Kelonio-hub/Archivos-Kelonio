@@ -198,7 +198,29 @@ body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text
 .kelonio-paypal-brand { display:flex; align-items:center; gap:8px; margin-bottom:12px; color:#003087; }
 .kelonio-paypal-p { display:inline-flex; align-items:center; justify-content:center; width:29px; height:29px; border-radius:7px; background:#003087; color:#fff; font-size:22px; font-weight:900; font-style:italic; }
 .kelonio-paypal-label { display:block; margin:14px 0 6px; font-size:.86rem; font-weight:700; }
-#paypalModalAmount, #paypalModalCustomAmount { display:block; width:100%; box-sizing:border-box; margin:0 0 10px; padding:11px 12px; border:1px solid var(--glass-border,#ccc); border-radius:9px; background:var(--input-bg,#fff); color:#222; font-size:1rem; }
+#paypalModalAmount, #paypalModalCustomAmount {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:0 0 10px;
+  padding:11px 12px;
+  border:1px solid var(--glass-border,#ccc);
+  border-radius:9px;
+  background:var(--input-bg,rgba(0,0,0,.2));
+  color:var(--text-main,#fff);
+  color-scheme:dark;
+  font-size:1rem;
+}
+#paypalModalAmount option {
+  background:var(--bg,#141414);
+  color:var(--text-main,#fff);
+}
+:root[data-theme="light"] #paypalModalAmount,
+:root[data-theme="light"] #paypalModalCustomAmount { color-scheme:light; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) #paypalModalAmount,
+  :root:not([data-theme="dark"]) #paypalModalCustomAmount { color-scheme:light; }
+}
 #paypalModalButtons { min-height:44px; margin-top:12px; }
 .kelonio-paypal-result { min-height:1.2em; margin:8px 0; color:#2e9b63 !important; font-size:.9rem; font-weight:700; }
 .kelonio-close-paypal { margin-top:6px; }
@@ -730,7 +752,7 @@ const PRODUCTO_PRIME = {
     "ko": "수백만 개의 제품에 대한 혜택 outdoor 무료 배송. Prime Video, Prime Music, Prime Photos, Prime Reading 포함.\n월 4.99€ 또는 연 49.90€ 구독."
   },
   "img": "https://gazetadasemana.com.br/images/colunas/10044/06072023165518_Amazon_Pri.jpg",
-  "url": "https://www.amazon.es/pruebaprime?tag=kelonio-21"
+  "url": "https://amzn.to/4pq5Pp6"
 };
 
 /* ================= GLOBAL ================= */
