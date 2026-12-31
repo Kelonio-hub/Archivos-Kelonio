@@ -388,8 +388,8 @@ class NavigationView(discord.ui.View):
     def make_embed(self) -> discord.Embed:
         lang = self.session.language
         embed = discord.Embed(colour=PINK)
-        logo_url = asset_url("img/Logo Mini.png", self.bot.raw_base)
-        embed.set_author(name="La Presa Web · Kelonio", icon_url=logo_url)
+        logo_url = asset_url("img/Logo Presa.png", self.bot.raw_base)
+        embed.set_author(name="La Presa Web", icon_url=logo_url)
 
         if self.session.stage == "root":
             embed.title = self.ui("root_question", "¿Qué consola o dispositivo tienes?")
@@ -397,7 +397,7 @@ class NavigationView(discord.ui.View):
                 "root_helper",
                 "Selecciona tu dispositivo para localizar la guía adecuada.",
             )
-            embed.set_footer(text="Kelonio · Navegación de guías · Sin asistente IA")
+            embed.set_footer(text="· Navegación de guías · ")
             return embed
 
         device_name = self.device_label()
@@ -440,7 +440,7 @@ class NavigationView(discord.ui.View):
         if self.session.stage == "guide":
             item = self.session.selected_item or {}
             embed.title = short_text(localized(item.get("title"), lang) or "Guía", 256)
-            desc = localized(item.get("desc"), lang) or "Abre la guía completa en el Centro de Guías Kelonio."
+            desc = localized(item.get("desc"), lang) or "Abre la guía completa en el Centro de Guías."
             embed.description = short_text(desc, 3900)
             embed.add_field(name="Dispositivo", value=device_name, inline=True)
             if self.session.category_label:
@@ -619,7 +619,7 @@ class NavigationView(discord.ui.View):
 bot = LaPresaBot()
 
 
-@bot.tree.command(name="presa", description="Abre el panel interactivo de guías de Kelonio")
+@bot.tree.command(name="presa", description="Abre el panel interactivo de guías")
 @app_commands.guild_only()
 async def presa(interaction: discord.Interaction) -> None:
     if bot.catalog is None:
