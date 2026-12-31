@@ -46,16 +46,39 @@ PINK = discord.Colour(0xE85AA8)
 PAGE_SIZE = 25
 VIEW_TIMEOUT_SECONDS = 15 * 60
 DEVICE_ORDER = ["switch", "3ds", "ndsi", "wii", "wii-mini", "wiiu", "vwii", "sd"]
-DEVICE_EMOJIS = {
-    "switch": "🎮",
-    "3ds": "🕹️",
-    "ndsi": "🎮",
-    "wii": "🎮",
-    "wii-mini": "🎮",
-    "wiiu": "🎮",
-    "vwii": "🎮",
-    "sd": "💾",
+# Discord solo admite emojis (Unicode o emojis personalizados del servidor)
+# dentro de las opciones de un menú desplegable; no admite imágenes remotas.
+# Los IDs de los emojis personalizados se configuran como variables de entorno
+# en Render. Si una variable está vacía, la opción se muestra sin emoji.
+DEVICE_EMOJI_NAMES = {
+    "switch": "kelonio_switch",
+    "3ds": "kelonio_3ds",
+    "ndsi": "kelonio_ndsi",
+    "wii": "kelonio_wii",
+    "wii-mini": "kelonio_wii_mini",
+    "wiiu": "kelonio_wiiu",
+    "vwii": "kelonio_vwii",
+    "sd": "kelonio_sd",
 }
+
+
+def device_emoji(device_id: str) -> discord.PartialEmoji | None:
+    """Construye el emoji personalizado correspondiente al dispositivo."""
+    env_key = f"DEVICE_EMOJI_{device_id.upper().replace('-', '_')}"
+    raw_id = os.getenv(env_key, "").strip()
+    if not raw_id:
+        return None
+    if not raw_id.isdecimal():
+        log.warning("%s debe contener solo el ID numérico del emoji; se omitirá", env_key)
+        return None
+    emoji_name = DEVICE_EMOJI_NAMES.get(device_id)
+    if not emoji_name:
+        return None
+    try:
+        return discord.PartialEmoji(name=emoji_name, id=int(raw_id))
+    except (TypeError, ValueError):
+        log.warning("No se pudo interpretar el ID de emoji configurado en %s", env_key)
+        return None
 LOCALE_MAP = {"es": "es", "en": "en", "fr": "fr", "de": "de", "it": "it", "pt": "pt", "ja": "ja", "ko": "ko"}
 CONTROL_TEXTS = {
     "select_device": {
@@ -388,7 +411,7 @@ class NavigationView(discord.ui.View):
     def make_embed(self) -> discord.Embed:
         lang = self.session.language
         embed = discord.Embed(colour=PINK)
-        logo_url = asset_url("img/Logo Presa.png", self.bot.raw_base)
+        logo_url = asset_url("img/Logo Mini.png", self.bot.raw_base)
         embed.set_author(name="La Presa Web", icon_url=logo_url)
 
         if self.session.stage == "root":
@@ -465,7 +488,7 @@ class NavigationView(discord.ui.View):
                     label=short_text(localized(device.get("labels"), lang), 100),
                     value=device["id"],
                     description=short_text(f"Abrir guías de {localized(device.get('labels'), lang)}", 100),
-                    emoji=DEVICE_EMOJIS.get(device["id"], "🎮"),
+                    emoji=device_emoji(device["id"]),
                 )
                 for device in ordered[:25]
             ]
@@ -619,7 +642,7 @@ class NavigationView(discord.ui.View):
 bot = LaPresaBot()
 
 
-@bot.tree.command(name="presa", description="Abre el panel interactivo de guías")
+@bot.tree.command(name="presa", description="Abre el panel interactivo de Guías")
 @app_commands.guild_only()
 async def presa(interaction: discord.Interaction) -> None:
     if bot.catalog is None:
