@@ -411,7 +411,7 @@ class NavigationView(discord.ui.View):
     def make_embed(self) -> discord.Embed:
         lang = self.session.language
         embed = discord.Embed(colour=PINK)
-        logo_url = asset_url("img/Logo Mini.png", self.bot.raw_base)
+        logo_url = asset_url("img/Logo Presa.png", self.bot.raw_base)
         embed.set_author(name="La Presa Web", icon_url=logo_url)
 
         if self.session.stage == "root":
