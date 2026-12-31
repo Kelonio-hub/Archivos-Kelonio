@@ -434,7 +434,7 @@ class NavigationView(discord.ui.View):
             if total_pages > 1:
                 embed.set_footer(text=f"Página {self.session.page + 1}/{total_pages} · Kelonio")
             else:
-                embed.set_footer(text="Selecciona una guía en el menú inferior · Kelonio")
+                embed.set_footer(text="Selecciona una guía en el menú inferior")
             return embed
 
         if self.session.stage == "guide":
@@ -445,7 +445,7 @@ class NavigationView(discord.ui.View):
             embed.add_field(name="Dispositivo", value=device_name, inline=True)
             if self.session.category_label:
                 embed.add_field(name="Apartado", value=short_text(self.session.category_label, 250), inline=True)
-            embed.set_footer(text="La guía se abrirá en la web de Kelonio")
+            embed.set_footer(text="La guía se abrirá en la web")
             return embed
 
         embed.title = "La Presa Web"
